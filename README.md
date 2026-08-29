@@ -58,18 +58,18 @@ The home grid pulls the live repo list from the GitHub API and lazy-loads each r
 
 A `vercel.json` is included with sensible defaults (SPA rewrites, clean URLs).
 
-## File map
+## File map / Mapa de arquivos
 
 ```
 src/
-├── App.jsx                     # composition root
-├── main.jsx                    # React entrypoint
+├── App.jsx                     # composition root / raiz da composição
+├── main.jsx                    # React entrypoint / ponto de entrada do React
 ├── index.css                   # Tailwind layers + component classes
 ├── components/
 │   ├── Background.jsx          # dot grid + parallax glow blobs
 │   ├── Navbar.jsx              # sticky nav + PT/EN toggle + mobile menu
 │   ├── Hero.jsx                # typing effect + CTAs + social links
-│   ├── Marquee.jsx             # infinite tag scroller
+│   ├── Marquee.jsx             # infinite tag scroller / carrossel infinito
 │   ├── About.jsx               # avatar + stats + experience + education
 │   ├── Stack.jsx               # categorized skill pills with tooltips
 │   ├── IARag.jsx               # RAG pipeline animation + project blocks
@@ -89,6 +89,66 @@ src/
     └── profile.js              # static profile, stack, experience, education
 ```
 
-## License
+---
 
-MIT — fork it, rename it, ship it.
+## Versão em português (PT-BR)
+
+### Stack
+
+- React 18 + Vite 5
+- Tailwind CSS (tema customizado estilo IDE/terminal)
+- Framer Motion (transições, lightbox de foco)
+- lucide-react (ícones)
+- PT/EN i18n sem biblioteca externa, só context
+
+### Desenvolvimento local
+
+```bash
+npm install
+cp .env.example .env   # preencha VITE_GITHUB_TOKEN (opcional)
+npm run dev            # http://localhost:5174
+```
+
+Sem `VITE_GITHUB_TOKEN` a API do GitHub funciona mas fica limitada a 60 requests/hora (cada page load usa ~1 request). Com um Personal Access Token fine-grained o limite sobe pra 5.000/hora. Crie um em <https://github.com/settings/tokens> — `Contents: Read-only` é suficiente.
+
+### Build de produção
+
+```bash
+npm run build          # gera dist/
+npm run preview        # serve dist/ localmente pra QA
+```
+
+Build final: ~334 KB JS (104 KB gzip) + 35 KB CSS (6.7 KB gzip).
+
+### Convenção da pasta `.portfolio/`
+
+Cada repo no GitHub pode ter uma pasta `.portfolio/` com arquivos opcionais:
+
+```
+seu-repo/
+└── .portfolio/
+    ├── README.md        # renderiza como markdown no modal
+    ├── cover.png        # imagem de capa
+    ├── demo.gif         # primeiro GIF → preview no hover, depois entra na galeria
+    └── screenshot.png   # qualquer outra imagem → vira parte da galeria
+```
+
+A grid da home puxa a lista de repos ao vivo da API do GitHub e carrega o `.portfolio/` de cada repo sob demanda (no hover ou click). Detecção do README é case-insensitive.
+
+### Deploy na Vercel
+
+1. Suba o repo pro GitHub.
+2. Vá em <https://vercel.com/new> e importe o repositório.
+3. A Vercel auto-detecta Vite. Confirme:
+   - **Framework Preset**: Vite
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+4. Em Settings → Environment Variables adicione (opcional mas recomendado):
+   - `VITE_GITHUB_TOKEN`
+5. Deploy. Cada push em `main` (ou `master`) dispara um novo deploy.
+
+O `vercel.json` já vem com defaults sensatos (SPA rewrites, URLs limpas, cache imutável dos assets).
+
+### Licença
+
+MIT — faça fork, renomeie, publique.
