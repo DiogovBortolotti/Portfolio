@@ -1,0 +1,85 @@
+import { GITHUB_TOKEN } from './github.js'
+
+export const PORT_DIR = '.portfolio'
+export const PORT_README_NAMES = ['README.md', 'readme.md', 'Readme.md']
+export const PORT_COVER_NAMES = ['cover.png', 'cover.gif', 'cover.jpg', 'cover.jpeg', 'cover.webp']
+export const PORT_IMAGE_EXTS = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'avif']
+
+const API_BASE = 'https://api.github.com'
+
+const HEADERS_BASE = {
+  Accept: 'application/vnd.github+json',
+  'User-Agent': 'diogo-portfolio-widget/1.0',
+}
+const HEADERS_AUTH = GITHUB_TOKEN
+  ? { ...HEADERS_BASE, Authorization: `Bearer ${GITHUB_TOKEN}` }
+  : HEADERS_BASE
+
+async function getDirContents(owner, repo, path) {
+  const url = `${API_BASE}/repos/${owner}/${repo}/contents/${encodeURIComponent(path).replace(/%2F/g, '/')}`
+  const res = await fetch(url, { headers: HEADERS_AUTH })
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`contents ${res.status}`)
+  return res.json()
+}
+
+async function getFileText(owner, repo, path) {
+  const url = `${API_BASE}/repos/${owner}/${repo}/contents/${encodeURIComponent(path).replace(/%2F/g, '/')}`
+  const res = await fetch(url, { headers: HEADERS_AUTH })
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`file ${res.status}`)
+  const data = await res.json()
+  if (!data?.content) return null
+  try {
+    const cleaned = data.content.replace(/\s/g, '')
+    const binary = atob(cleaned)
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0))
+    return new TextDecoder('utf-8').decode(bytes)
+  } catch {
+    return null
+  }
+}
+
+export async function fetchRepoPortfolio(owner, repo) {
+  const listing = await getDirContents(owner, repo, PORT_DIR)
+  if (!Array.isArray(listing)) {
+    return { exists: false, readme: null, cover: null, hoverPreview: null, gallery: [] }
+  }
+  return { exists: true, ...buildBundle(listing, owner, repo) }
+}
+
+async function buildBundle(listing, owner, repo) {
+
+  const entry = (name) => listing.find((e) => e.type === 'file' && e.name === name)
+  const readmeEntry = PORT_README_NAMES.map(entry).find(Boolean)
+  const coverEntry = PORT_COVER_NAMES.map(entry).find(Boolean)
+
+  const otherImages = listing
+    .filter((e) => {
+      if (e.type !== 'file') return false
+      if (e === coverEntry) return false
+      if (e === readmeEntry) return false
+      const ext = e.name.split('.').pop()?.toLowerCase()
+      return PORT_IMAGE_EXTS.includes(ext)
+    })
+    .sort((a, b) => a.name.localeCompare(b.name))
+
+  const gifEntry = otherImages.find((e) => e.name.toLowerCase().endsWith('.gif'))
+  const hoverEntry = gifEntry || otherImages[0] || null
+
+  const gallery = [coverEntry, ...otherImages].filter(Boolean).map((e) => ({
+    name: e.name,
+    url: e.download_url,
+    animated: e.name.toLowerCase().endsWith('.gif'),
+    isCover: e === coverEntry,
+  }))
+
+  const readme = readmeEntry ? await getFileText(owner, repo, `${PORT_DIR}/${readmeEntry.name}`) : null
+
+  return {
+    readme: readme?.trim() || null,
+    cover: coverEntry ? { name: coverEntry.name, url: coverEntry.download_url } : null,
+    hoverPreview: hoverEntry ? { name: hoverEntry.name, url: hoverEntry.download_url, animated: !!gifEntry } : null,
+    gallery,
+  }
+}
