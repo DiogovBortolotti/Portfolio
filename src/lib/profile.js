@@ -112,7 +112,7 @@ export const MARQUEE_TAGS = [
   'GCP', 'Docker', 'Nginx', 'Linux',
   'LangChain', 'RAG', 'MCP', 'LLMs', 'pgvector',
   'Pandas', 'Spark',
-  'Git', 'Terraform',
+  'Git',
 ]
 
 export const FALLBACK_PROJECTS = [
