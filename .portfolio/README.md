@@ -4,4 +4,4 @@ Meu portfólio pessoal. Um site só-página que mostra quem sou, o que faço e o
 
 ## Tags
 
-React, Vite, Tailwind CSS, Framer Motion, JavaScript, GitHub API
+JavaScript, CSS, HTML
