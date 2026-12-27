@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight, ArrowUpRight, Github, Star } from 'lucide-react'
 import { fetchRepos, PROJECTS_PAGE_SIZE } from '../lib/github.js'
@@ -143,7 +143,7 @@ function RepoCard({ repo, index, fallback, t, onOpen, onHover }) {
         {tags.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">
             {tags.slice(0, 6).map((tag) => (
-              <span key={tag} className="pill">{tag}</span>
+              <Fragment key={tag}><span className="pill">{tag}</span>{' '}</Fragment>
             ))}
           </div>
         )}
@@ -257,7 +257,7 @@ function ProjectModal({ repo, onClose }) {
               {Array.isArray(repo.tags) && repo.tags.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {repo.tags.slice(0, 6).map((tag) => (
-                    <span key={tag} className="pill">{tag}</span>
+                    <Fragment key={tag}><span className="pill">{tag}</span>{' '}</Fragment>
                   ))}
                 </div>
               )}
@@ -513,6 +513,25 @@ export default function Projects() {
     const start = (currentPage - 1) * PROJECTS_PAGE_SIZE
     return state.repos.slice(start, start + PROJECTS_PAGE_SIZE)
   }, [state.repos, currentPage])
+
+  const preloadedRef = useRef(new Set())
+  useEffect(() => {
+    if (state.status !== 'live') return
+    visibleRepos.forEach((repo) => {
+      if (repo.fallback || repo.branch || preloadedRef.current.has(repo.id)) return
+      preloadedRef.current.add(repo.id)
+      setState((prev) => ({
+        ...prev,
+        repos: prev.repos.map((r) => (r.id === repo.id ? { ...r, branch: 'loading' } : r)),
+      }))
+      loadRepoPortfolio(repo).then((hydrated) => {
+        setState((prev) => ({
+          ...prev,
+          repos: prev.repos.map((r) => (r.id === repo.id ? { ...hydrated, branch: 'loaded' } : r)),
+        }))
+      })
+    })
+  }, [visibleRepos, state.status])
 
   const canPrev = currentPage > 1
   const canNext = currentPage < totalPages && state.repos.length > PROJECTS_PAGE_SIZE

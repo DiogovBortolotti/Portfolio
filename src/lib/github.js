@@ -36,7 +36,7 @@ export async function fetchRepos() {
         owner: r.owner?.login || USER,
         repo: r.name,
         description: r.description || '—',
-        tags: r.topics?.length ? r.topics.slice(0, 4) : (r.language ? [r.language] : []),
+        tags: r.topics?.length ? r.topics.slice(0, 6) : (r.language ? [r.language] : []),
         url: r.html_url,
         stars: r.stargazers_count,
         language: r.language,
