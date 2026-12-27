@@ -129,7 +129,7 @@ about: {
       channels: {
         linkedin: { label: 'LinkedIn', handle: 'br.linkedin.com/in/diogobortolotti', desc: 'Vagas, freelas, parcerias.' },
         github: { label: 'GitHub', handle: 'github.com/DiogovBortolotti', desc: 'Código, side projects, contribuições.' },
-        instagram: { label: 'Instagram', handle: '@diogovbortolotti', desc: 'Bastidores, processos, IA aplicada.' },
+        instagram: { label: 'Instagram', handle: '@hellzer83', desc: 'Desenvolvimento, projetos e IA aplicada.' },
         email: { label: 'E-mail', handle: 'diogovbortolotti@gmail.com', desc: 'Resposta em até 1 dia útil.' },
       },
       promptCmd: 'contato',
@@ -270,7 +270,7 @@ about: {
       channels: {
         linkedin: { label: 'LinkedIn', handle: 'br.linkedin.com/in/diogobortolotti', desc: 'Jobs, freelance, partnerships.' },
         github: { label: 'GitHub', handle: 'github.com/DiogovBortolotti', desc: 'Code, side projects, contributions.' },
-        instagram: { label: 'Instagram', handle: '@diogovbortolotti', desc: 'Behind-the-scenes, processes, applied AI.' },
+        instagram: { label: 'Instagram', handle: '@hellzer83', desc: 'Development, projects and applied AI.' },
         email: { label: 'E-mail', handle: 'diogovbortolotti@gmail.com', desc: 'Replies within 1 business day.' },
       },
       promptCmd: 'contact',

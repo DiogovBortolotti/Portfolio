@@ -6,7 +6,7 @@ export const PROFILE = {
   location: 'Camaquã, RS · Brasil · Remoto',
   city: 'Camaquã, RS',
   email: 'diogovbortolotti@gmail.com',
-  instagram: 'https://instagram.com/diogovbortolotti',
+  instagram: 'https://instagram.com/hellzer83',
   links: {
     linkedin: 'https://br.linkedin.com/in/diogobortolotti',
     github: 'https://github.com/DiogovBortolotti',
