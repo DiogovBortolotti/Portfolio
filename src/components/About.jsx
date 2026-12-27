@@ -15,46 +15,16 @@ function Avatar() {
           ~/diogo
         </span>
       </div>
-      <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-br from-ink-850 to-ink-900 p-6">
-        <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden>
-          <defs>
-            <radialGradient id="avatar-glow" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stopColor="#39FF88" stopOpacity="0.45" />
-              <stop offset="60%" stopColor="#39FF88" stopOpacity="0.05" />
-              <stop offset="100%" stopColor="#39FF88" stopOpacity="0" />
-            </radialGradient>
-            <pattern id="avatar-dots" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r="0.6" fill="rgba(255,255,255,0.06)" />
-            </pattern>
-          </defs>
-          <rect width="200" height="200" fill="url(#avatar-dots)" />
-          <circle cx="100" cy="80" r="100" fill="url(#avatar-glow)" />
-          <g stroke="rgba(57,255,136,0.45)" strokeWidth="0.8" fill="none">
-            <circle cx="100" cy="100" r="68" />
-            <circle cx="100" cy="100" r="48" strokeDasharray="2 4" />
-            <circle cx="100" cy="100" r="28" strokeDasharray="2 4" />
-          </g>
-          <text
-            x="100"
-            y="118"
-            textAnchor="middle"
-            fontFamily="JetBrains Mono, monospace"
-            fontSize="58"
-            fontWeight="700"
-            fill="#39FF88"
-          >
-            db
-          </text>
-          <g fill="#39FF88">
-            <circle cx="100" cy="32" r="2.5" />
-            <circle cx="168" cy="100" r="2.5" />
-            <circle cx="100" cy="168" r="2.5" />
-            <circle cx="32" cy="100" r="2.5" />
-          </g>
-        </svg>
-        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+      <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-ink-900">
+        <img
+          src="/profile.png"
+          alt={PROFILE.name}
+          className="h-full w-full object-cover"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink-950/90 to-transparent" />
+        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-white/70">
           <span>{PROFILE.city}</span>
-          <span className="text-accent-400/70">● online</span>
+          <span className="text-accent-400">● online</span>
         </div>
       </div>
     </div>
