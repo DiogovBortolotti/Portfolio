@@ -88,7 +88,7 @@ export const STACK = [
   {
     id: 'data',
     iconKey: 'Database',
-    items: ['PostgreSQL', 'MySQL', 'Oracle', 'MongoDB', 'Redis', 'SQLite', 'Pandas', 'Spark'],
+    items: ['PostgreSQL', 'MySQL', 'Oracle', 'MongoDB', 'Redis', 'SQLite', 'Pandas'],
     color: '#39FF88',
   },
   {
@@ -109,9 +109,9 @@ export const MARQUEE_TAGS = [
   'Python', 'TypeScript', 'Java', 'C#', 'PHP', 'LSP',
   'Django', 'FastAPI', 'Spring', 'Node.js', 'Vue.js', 'React',
   'PostgreSQL', 'MongoDB', 'Redis', 'Oracle', 'MySQL',
-  'GCP', 'Docker', 'Nginx', 'Linux',
+  'Google Cloud', 'Docker', 'Nginx', 'Linux',
   'LangChain', 'RAG', 'MCP', 'LLMs', 'pgvector',
-  'Pandas', 'Spark',
+  'Pandas',
   'Git',
 ]
 
