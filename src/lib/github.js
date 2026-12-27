@@ -26,7 +26,7 @@ export async function fetchRepos() {
     if (data.length === 0) {
       return { repos: FALLBACK_PROJECTS, raw: [], fallback: true }
     }
-    const filtered = data.filter((r) => !r.fork && !r.archived)
+    const filtered = data.filter((r) => !r.fork && !r.archived && r.size > 0)
     return {
       raw: filtered,
       fallback: false,
