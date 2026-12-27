@@ -40,6 +40,28 @@ async function getFileText(owner, repo, path) {
   }
 }
 
+const PORT_TAG_HEADING = /^#{1,6}\s+(tags|tecnologias|tecnologia|stack)\s*$/i
+
+export function parsePortfolioTags(markdown) {
+  if (!markdown) return []
+  const tags = []
+  let inTags = false
+  for (const raw of markdown.split(/\r?\n/)) {
+    const line = raw.trim()
+    if (/^#{1,6}\s+/.test(line)) {
+      inTags = PORT_TAG_HEADING.test(line)
+      continue
+    }
+    if (!inTags || !line) continue
+    const cleaned = line.replace(/^[-*+]\s+/, '').replace(/[`*_]/g, '')
+    for (const part of cleaned.split(/[,;|]/)) {
+      const tag = part.trim()
+      if (tag && !tags.includes(tag)) tags.push(tag)
+    }
+  }
+  return tags
+}
+
 export async function fetchRepoPortfolio(owner, repo) {
   const listing = await getDirContents(owner, repo, PORT_DIR)
   if (!Array.isArray(listing)) {
@@ -75,11 +97,13 @@ async function buildBundle(listing, owner, repo) {
   }))
 
   const readme = readmeEntry ? await getFileText(owner, repo, `${PORT_DIR}/${readmeEntry.name}`) : null
+  const tags = parsePortfolioTags(readme)
 
   return {
     readme: readme?.trim() || null,
     cover: coverEntry ? { name: coverEntry.name, url: coverEntry.download_url } : null,
     hoverPreview: hoverEntry ? { name: hoverEntry.name, url: hoverEntry.download_url, animated: !!gifEntry } : null,
     gallery,
+    ...(tags.length ? { tags } : {}),
   }
 }

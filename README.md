@@ -44,6 +44,8 @@ your-repo/
 
 The home grid pulls the live repo list from the GitHub API and lazy-loads each repo's `.portfolio/` bundle on hover/click. README detection is case-insensitive.
 
+Tags shown on the project card come from a `## Tags` (or `## Tecnologias`) section in `.portfolio/README.md`, comma-separated. When the section is absent, the site falls back to the repo's GitHub topics or primary language.
+
 ## Deploy to Vercel
 
 1. Push this repo to GitHub.
@@ -134,6 +136,8 @@ seu-repo/
 ```
 
 A grid da home puxa a lista de repos ao vivo da API do GitHub e carrega o `.portfolio/` de cada repo sob demanda (no hover ou click). Detecção do README é case-insensitive.
+
+As tags exibidas no card do projeto vêm de uma seção `## Tags` (ou `## Tecnologias`) no `.portfolio/README.md`, separadas por vírgula. Sem a seção, o site usa as topics do GitHub ou a linguagem principal do repositório.
 
 ### Deploy na Vercel
 
