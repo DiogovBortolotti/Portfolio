@@ -45,7 +45,7 @@ export async function fetchRepoPortfolio(owner, repo) {
   if (!Array.isArray(listing)) {
     return { exists: false, readme: null, cover: null, hoverPreview: null, gallery: [] }
   }
-  return { exists: true, ...buildBundle(listing, owner, repo) }
+  return { exists: true, ...(await buildBundle(listing, owner, repo)) }
 }
 
 async function buildBundle(listing, owner, repo) {
