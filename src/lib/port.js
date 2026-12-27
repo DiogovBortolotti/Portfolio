@@ -4,6 +4,7 @@ export const PORT_DIR = '.portfolio'
 export const PORT_README_NAMES = ['README.md', 'readme.md', 'Readme.md']
 export const PORT_COVER_NAMES = ['cover.png', 'cover.gif', 'cover.jpg', 'cover.jpeg', 'cover.webp']
 export const PORT_IMAGE_EXTS = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'avif']
+export const PORT_TAG_FILES = ['tags.json', 'tags.txt', 'tags.md', 'tags']
 
 const API_BASE = 'https://api.github.com'
 
@@ -62,6 +63,35 @@ export function parsePortfolioTags(markdown) {
   return tags
 }
 
+function normalizeTagList(items) {
+  const tags = []
+  for (const item of items) {
+    const tag = String(item ?? '').replace(/^[-*+]\s+/, '').replace(/[`*_]/g, '').trim()
+    if (tag && !tags.includes(tag)) tags.push(tag)
+  }
+  return tags
+}
+
+export function parseTagFile(text, filename = '') {
+  if (!text) return []
+  if (filename.toLowerCase().endsWith('.json')) {
+    try {
+      const data = JSON.parse(text)
+      if (Array.isArray(data)) return normalizeTagList(data)
+      if (data && typeof data === 'object') {
+        const parts = []
+        for (const key of ['tags', 'languages', 'technologies']) {
+          if (Array.isArray(data[key])) parts.push(...data[key])
+        }
+        return normalizeTagList(parts)
+      }
+    } catch {
+      return []
+    }
+  }
+  return normalizeTagList(text.split(/[\r\n,;|]+/))
+}
+
 export async function fetchRepoPortfolio(owner, repo) {
   const listing = await getDirContents(owner, repo, PORT_DIR)
   if (!Array.isArray(listing)) {
@@ -96,8 +126,11 @@ async function buildBundle(listing, owner, repo) {
     isCover: e === coverEntry,
   }))
 
+  const tagEntry = PORT_TAG_FILES.map(entry).find(Boolean)
+  const tagFileText = tagEntry ? await getFileText(owner, repo, `${PORT_DIR}/${tagEntry.name}`) : null
   const readme = readmeEntry ? await getFileText(owner, repo, `${PORT_DIR}/${readmeEntry.name}`) : null
-  const tags = parsePortfolioTags(readme)
+  const fileTags = parseTagFile(tagFileText, tagEntry?.name || '')
+  const tags = fileTags.length ? fileTags : parsePortfolioTags(readme)
 
   return {
     readme: readme?.trim() || null,
