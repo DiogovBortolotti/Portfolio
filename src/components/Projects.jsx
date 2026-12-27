@@ -142,7 +142,7 @@ function RepoCard({ repo, index, fallback, t, onOpen, onHover }) {
 
         {tags.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-2">
-            {tags.slice(0, 4).map((tag) => (
+            {tags.slice(0, 6).map((tag) => (
               <span key={tag} className="pill">{tag}</span>
             ))}
           </div>
